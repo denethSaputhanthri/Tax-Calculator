@@ -3,11 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tax Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <div class="container">
+        <div class="calculator-card">
+            <h1>Tax Calculator</h1>
+            <p class="subtitle">Calculate your estimated tax liability</p>
+            
+            <form id="taxForm">
+                <!-- Income Section -->
+                <div class="form-section">
+                    <h2>Income Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="grossIncome">Gross Income ($)</label>
+                        <input type="number" id="grossIncome" placeholder="Enter your gross income" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filingStatus">Filing Status</label>
+                        <select id="filingStatus" required>
+                            <option value="single">Single</option>
+                            <option value="married">Married Filing Jointly</option>
+                            <option value="married-sep">Married Filing Separately</option>
+                            <option value="head-household">Head of Household</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Deductions Section -->
+                <div class="form-section">
+                    <h2>Deductions</h2>
+                    
+                    <div class="form-group">
+                        <label for="standardDeduction">
+                            <input type="radio" name="deductionType" value="standard" checked>
+                            Standard Deduction
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="itemizedDeduction">
+                            <input type="radio" name="deductionType" value="itemized">
+                            Itemized Deductions ($)
+                        </label>
+                        <input type="number" id="itemizedDeduction" placeholder="Enter itemized deductions" min="0" step="0.01" disabled>
+                    </div>
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="form-section">
+                    <h2>Additional Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="dependents">Number of Dependents</label>
+                        <input type="number" id="dependents" placeholder="0" min="0" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="credits">Tax Credits ($)</label>
+                        <input type="number" id="credits" placeholder="0" min="0" step="0.01" value="0">
+                    </div>
+                </div>
+                
+                <!-- Calculate Button -->
+                <button type="submit" class="btn-calculate">Calculate Tax</button>
+            </form>
+            
+            <!-- Results Section -->
+            <div id="results" class="results-section" style="display: none;">
+                <h2>Tax Summary</h2>
+                
+                <div class="result-item">
+                    <span class="result-label">Gross Income:</span>
+                    <span class="result-value" id="resultGrossIncome">$0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Deductions:</span>
+                    <span class="result-value" id="resultDeductions">$0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Taxable Income:</span>
+                    <span class="result-value" id="resultTaxableIncome">$0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Federal Income Tax:</span>
+                    <span class="result-value" id="resultFedTax">$0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Tax Credits:</span>
+                    <span class="result-value" id="resultCredits">$0.00</span>
+                </div>
+                
+                <div class="result-item total">
+                    <span class="result-label">Total Tax Liability:</span>
+                    <span class="result-value" id="resultTotal">$0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Effective Tax Rate:</span>
+                    <span class="result-value" id="resultRate">0%</span>
+                </div>
+                
+                <button type="reset" class="btn-reset" onclick=" ">Clear</button>
+            </div>
+        </div>
+    </div>
+        
     <script src="app.js"></script>
 </body>
 </html>
